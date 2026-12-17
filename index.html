@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SHADOW SWITCH</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- 1-PAGE LOADER (0.85s) -->
+  <div id="loaderScreen" class="screen-overlay">
+    <svg width="76" height="76" viewBox="0 0 76 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="logoFrameGrad" x1="0" y1="0" x2="76" y2="76" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#38bdf8" />
+          <stop offset="50%" stop-color="#a855f7" />
+          <stop offset="100%" stop-color="#fb7185" />
+        </linearGradient>
+        <linearGradient id="horizonBeamGrad" x1="10" y1="38" x2="66" y2="38" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#38bdf8" />
+          <stop offset="50%" stop-color="#f8fafc" />
+          <stop offset="100%" stop-color="#fb7185" />
+        </linearGradient>
+      </defs>
+      <rect x="3" y="3" width="70" height="70" rx="19" fill="#091020" stroke="url(#logoFrameGrad)" stroke-width="3" />
+      <!-- Cute Luminous Runner (Top Cyan-Blue) -->
+      <g transform="translate(38, 36) rotate(7.5)">
+        <path d="M-1 -7 L-5.5 -1.5 M1 -7 L5.5 -2" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round" />
+        <rect x="-3.4" y="-15.5" width="6.8" height="9.2" rx="3.4" fill="#38bdf8" />
+        <path d="M-2.2 -13.5 L-6.2 -10 M2.6 -13.5 L6.4 -10.5" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" />
+        <circle cx="0.6" cy="-21.5" r="5.6" fill="#38bdf8" />
+        <rect x="1.4" y="-23.2" width="1.5" height="2.6" rx="0.75" fill="#ffffff" />
+        <rect x="3.8" y="-23.2" width="1.4" height="2.6" rx="0.7" fill="#ffffff" />
+        <circle cx="3.1" cy="-19.8" r="1.05" fill="#fb7185" />
+      </g>
+      <line x1="11" y1="38" x2="65" y2="38" stroke="url(#horizonBeamGrad)" stroke-width="2.6" stroke-linecap="round" />
+      <!-- Cute Luminous Runner (Bottom Coral-Rose) -->
+      <g transform="translate(38, 40) scale(1, -1) rotate(7.5)">
+        <path d="M-1 -7 L-5.5 -1.5 M1 -7 L5.5 -2" stroke="#fb7185" stroke-width="2.6" stroke-linecap="round" />
+        <rect x="-3.4" y="-15.5" width="6.8" height="9.2" rx="3.4" fill="#fb7185" />
+        <path d="M-2.2 -13.5 L-6.2 -10 M2.6 -13.5 L6.4 -10.5" stroke="#fb7185" stroke-width="2.2" stroke-linecap="round" />
+        <circle cx="0.6" cy="-21.5" r="5.6" fill="#fb7185" />
+        <rect x="1.4" y="-23.2" width="1.5" height="2.6" rx="0.75" fill="#ffffff" />
+        <rect x="3.8" y="-23.2" width="1.4" height="2.6" rx="0.7" fill="#ffffff" />
+        <circle cx="3.1" cy="-19.8" r="1.05" fill="#fde047" />
+      </g>
+    </svg>
+
+    <h1 class="shadow-title" style="font-size: 28px; margin-top: 14px;">SHADOW SWITCH</h1>
+    <div class="loader-bar-track">
+      <div id="loaderBarFill" class="loader-bar-fill"></div>
+    </div>
+    <div id="loaderPercent" style="font-size: 12px; font-weight: 800; color: #94a3b8; margin-top: 8px; letter-spacing: 0.1em;">0%</div>
+  </div>
+
+  <!-- TOP-RIGHT SOUND TOGGLE (START SCREEN) -->
+  <button id="btnMuteStart" class="top-corner-btn hidden" aria-label="Toggle Sound"></button>
+
+  <!-- CRISP UNBLURRED START SCREEN OVERLAY -->
+  <div id="startOverlay" class="screen-overlay hidden">
+    <svg width="76" height="76" viewBox="0 0 76 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="logoFrameGrad2" x1="0" y1="0" x2="76" y2="76" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#38bdf8" />
+          <stop offset="50%" stop-color="#a855f7" />
+          <stop offset="100%" stop-color="#fb7185" />
+        </linearGradient>
+        <linearGradient id="horizonBeamGrad2" x1="10" y1="38" x2="66" y2="38" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#38bdf8" />
+          <stop offset="50%" stop-color="#f8fafc" />
+          <stop offset="100%" stop-color="#fb7185" />
+        </linearGradient>
+      </defs>
+      <rect x="3" y="3" width="70" height="70" rx="19" fill="#091020" stroke="url(#logoFrameGrad2)" stroke-width="3" />
+      <!-- Cute Luminous Runner (Top Cyan-Blue) -->
+      <g transform="translate(38, 36) rotate(7.5)">
+        <path d="M-1 -7 L-5.5 -1.5 M1 -7 L5.5 -2" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round" />
+        <rect x="-3.4" y="-15.5" width="6.8" height="9.2" rx="3.4" fill="#38bdf8" />
+        <path d="M-2.2 -13.5 L-6.2 -10 M2.6 -13.5 L6.4 -10.5" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" />
+        <circle cx="0.6" cy="-21.5" r="5.6" fill="#38bdf8" />
+        <rect x="1.4" y="-23.2" width="1.5" height="2.6" rx="0.75" fill="#ffffff" />
+        <rect x="3.8" y="-23.2" width="1.4" height="2.6" rx="0.7" fill="#ffffff" />
+        <circle cx="3.1" cy="-19.8" r="1.05" fill="#fb7185" />
+      </g>
+      <line x1="11" y1="38" x2="65" y2="38" stroke="url(#horizonBeamGrad2)" stroke-width="2.6" stroke-linecap="round" />
+      <!-- Cute Luminous Runner (Bottom Coral-Rose) -->
+      <g transform="translate(38, 40) scale(1, -1) rotate(7.5)">
+        <path d="M-1 -7 L-5.5 -1.5 M1 -7 L5.5 -2" stroke="#fb7185" stroke-width="2.6" stroke-linecap="round" />
+        <rect x="-3.4" y="-15.5" width="6.8" height="9.2" rx="3.4" fill="#fb7185" />
+        <path d="M-2.2 -13.5 L-6.2 -10 M2.6 -13.5 L6.4 -10.5" stroke="#fb7185" stroke-width="2.2" stroke-linecap="round" />
+        <circle cx="0.6" cy="-21.5" r="5.6" fill="#fb7185" />
+        <rect x="1.4" y="-23.2" width="1.5" height="2.6" rx="0.75" fill="#ffffff" />
+        <rect x="3.8" y="-23.2" width="1.4" height="2.6" rx="0.7" fill="#ffffff" />
+        <circle cx="3.1" cy="-19.8" r="1.05" fill="#fde047" />
+      </g>
+    </svg>
+
+    <div>
+      <h1 class="shadow-title" style="font-size: clamp(30px, 6vw, 44px); line-height: 1.08;">SHADOW SWITCH</h1>
+      <p style="font-size: 11px; font-weight: 800; letter-spacing: 0.22em; color: #cbd5e1; margin-top: 5px;">DUAL-WORLD HORIZON RUNNER</p>
+    </div>
+
+    <div class="stats-strip">
+      <span>BEST <b id="statBestDist">0m</b></span>
+      <span>•</span>
+      <span>COINS <b id="statTotalCoins" style="color:#fbbf24;">0</b></span>
+      <span>•</span>
+      <span>UNLOCKED <b id="statUnlockedCount" style="color:#38bdf8;">2/25</b></span>
+    </div>
+
+    <div class="name-pill">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+        <circle cx="12" cy="7" r="4" />
+      </svg>
+      <input id="runnerNameInput" type="text" maxlength="12" value="RUNNER" aria-label="Runner Name" />
+    </div>
+
+    <button id="btnPlay" class="btn-primary-play">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+        <polygon points="6,4 20,12 6,20" />
+      </svg>
+      <span>PLAY</span>
+    </button>
+
+    <div class="secondary-row">
+      <button id="btnWardrobe" class="btn-secondary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a2 2 0 0 1 2 2c0 1.2-2 2-2 3.5" />
+          <path d="M4 17l8-6 8 6" />
+          <path d="M4 17h16" />
+        </svg>
+        <span>WARDROBE</span>
+      </button>
+
+      <button id="btnSpin" class="btn-secondary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fb7185" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9" />
+          <circle cx="12" cy="12" r="2.5" />
+          <path d="M12 3v6.5M12 14.5V21M3 12h6.5M14.5 12H21" />
+        </svg>
+        <span>SPIN</span>
+        <span id="spinReadyDot" class="ready-dot hidden"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- GAMEPLAY HUD LAYER -->
+  <div id="hudLayer" class="hidden">
+    <div class="hud-top-left">
+      <div class="hud-bar">
+        <div id="hudHearts" class="hearts-group"></div>
+        <div class="hud-divider"></div>
+        <div class="hud-metric">
+          <span id="hudDist">0m</span>
+        </div>
+        <div class="hud-divider"></div>
+        <div class="hud-metric" style="color:#93c5fd;">
+          <span id="hudScore">0</span>
+        </div>
+        <div class="hud-divider"></div>
+        <div class="hud-metric" style="color:#fbbf24;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#fbbf24">
+            <circle cx="12" cy="12" r="9" />
+          </svg>
+          <span id="hudCoins">0</span>
+        </div>
+      </div>
+
+      <div id="activePowerupPill" class="powerup-pill hidden">
+        <span id="powerupPillIcon"></span>
+        <span id="powerupPillText">SHIELD 8.0s</span>
+      </div>
+    </div>
+
+    <div class="hud-top-right">
+      <button id="btnMuteHud" class="hud-icon-btn" aria-label="Toggle Sound"></button>
+      <button id="btnPause" class="hud-icon-btn" aria-label="Pause Game">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="6" y="4" width="4" height="16" rx="1.5" />
+          <rect x="14" y="4" width="4" height="16" rx="1.5" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Bottom-Left Down Arrow (Bottom World) & Bottom-Right Up Arrow (Top World) -->
+    <button id="btnTouchDown" class="corner-arrow-btn" aria-label="Flip to Bottom World">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 5v14" />
+        <path d="M5 12l7 7 7-7" />
+      </svg>
+    </button>
+
+    <button id="btnTouchUp" class="corner-arrow-btn" aria-label="Flip to Top World">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 19V5" />
+        <path d="M5 12l7-7 7 7" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- PAUSE MODAL -->
+  <div id="pauseModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-title">PAUSED</div>
+      <div class="modal-sub" id="pauseRunnerTag">RUNNER</div>
+      <div class="modal-btn-row" style="margin-top: 18px;">
+        <button id="btnResume" class="btn-primary-play" style="min-width: 150px; height: 48px; font-size: 14px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="6,4 20,12 6,20" />
+          </svg>
+          <span>RESUME</span>
+        </button>
+        <button id="btnPauseRestart" class="btn-secondary" style="height: 48px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          <span>RESTART</span>
+        </button>
+        <button id="btnPauseHome" class="btn-home-icon" aria-label="Home">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESUME 3-2-1 COUNTDOWN OVERLAY -->
+  <div id="countdownOverlay" class="screen-overlay hidden">
+    <div id="countdownText">3</div>
+  </div>
+
+  <!-- GAME OVER MODAL -->
+  <div id="gameOverModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-title" style="color:#fb7185;">RUN OVER</div>
+      <div class="modal-sub" id="gameOverBestBanner">KEEP PUSHING THE HORIZON</div>
+
+      <div class="stat-grid-3">
+        <div class="stat-box">
+          <div class="stat-box-label">DISTANCE</div>
+          <div class="stat-box-val" id="overDist">0m</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">SCORE</div>
+          <div class="stat-box-val" id="overScore" style="color:#38bdf8;">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">COINS</div>
+          <div class="stat-box-val" id="overCoins" style="color:#fbbf24;">+0</div>
+        </div>
+      </div>
+
+      <div class="modal-btn-row">
+        <button id="btnPlayAgain" class="btn-primary-play" style="min-width: 175px; height: 50px; font-size: 15px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          <span>PLAY AGAIN</span>
+        </button>
+        <button id="btnOverHome" class="btn-home-icon" aria-label="Home">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WARDROBE MODAL (15 HEROES & 10 OUTFITS + LIVE PREVIEW) -->
+  <div id="wardrobeModal" class="modal-backdrop hidden">
+    <div class="modal-card wardrobe-card">
+      <div class="wardrobe-header">
+        <div style="text-align:left;">
+          <div class="modal-title" style="margin-bottom:2px; font-size:18px;">WARDROBE</div>
+          <div style="font-size:11px; font-weight:700; color:#94a3b8;">15 HEROES & 10 OUTFITS</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div class="hud-metric" style="color:#fbbf24; background:rgba(15,23,42,0.85); padding:6px 12px; border-radius:999px; border:1px solid rgba(251,191,36,0.3);">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24"><circle cx="12" cy="12" r="9"/></svg>
+            <span id="wardrobeCoins">0</span>
+          </div>
+          <button id="btnCloseWardrobe" class="hud-icon-btn" style="width:36px; height:36px; border-radius:12px;" aria-label="Close Wardrobe">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="preview-box">
+        <canvas id="previewCanvas"></canvas>
+      </div>
+
+      <div class="tab-bar">
+        <button id="tabHeroes" class="tab-btn active">HEROES (15)</button>
+        <button id="tabOutfits" class="tab-btn">OUTFITS (10)</button>
+      </div>
+
+      <div id="wardrobeGrid" class="wardrobe-grid"></div>
+    </div>
+  </div>
+
+  <!-- DAILY SPIN WHEEL MODAL (TEXT-FREE VECTOR ICON SLICES) -->
+  <div id="spinModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width: 390px;">
+      <div class="wardrobe-header">
+        <div style="text-align:left;">
+          <div class="modal-title" style="margin-bottom:2px; font-size:18px;">DAILY SPIN</div>
+          <div id="spinSubtitle" style="font-size:11px; font-weight:700; color:#94a3b8;">FREE DAILY REWARD</div>
+        </div>
+        <button id="btnCloseSpin" class="hud-icon-btn" style="width:36px; height:36px; border-radius:12px;" aria-label="Close Spin">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div style="position:relative; width:240px; height:240px; margin: 8px auto 14px;">
+        <canvas id="spinWheelCanvas" width="240" height="240" style="width:240px; height:240px; display:block;"></canvas>
+        <svg width="26" height="26" viewBox="0 0 24 24" style="position:absolute; top:-8px; left:50%; transform:translateX(-50%);">
+          <polygon points="12,22 3,4 21,4" fill="#f8fafc" stroke="#060a14" stroke-width="2" />
+        </svg>
+      </div>
+
+      <div id="spinRewardBanner" style="min-height:22px; font-size:13px; font-weight:800; color:#38bdf8; margin-bottom:12px;"></div>
+
+      <button id="btnSpinAction" class="btn-primary-play" style="width:100%; height:48px; font-size:14px;">
+        <span id="btnSpinLabel">FREE SPIN</span>
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
